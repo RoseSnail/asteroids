@@ -33,9 +33,12 @@ def main():
         updatable.update(delta)
 
         screen.fill("black")
-        drawable.draw(screen)
+        # drawable.draw(screen) doesn't work - throws a surface.blits error
+        # but this loop doesn't throw an error
+        for visible in drawable:
+            visible.draw(screen)
         pygame.display.flip()
-        
+
         delta = clock.tick(60) / 1000
 
 
