@@ -3,24 +3,30 @@ import pygame
 from logger import log_state
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
 from player import Player
+from asteroid import Asteroid
+from asteroidfield import AsteroidField
 
 def main():
     # general setup environment
     game = pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     clock = pygame.time.Clock()
-    delta = 0.0 #stores delta time
+    dt = 0.0 #stores delta time
 
 
     # create groups
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
+    asteroids = pygame.sprite.Group()
 
     # set containers with groups
     Player.containers = (updatable, drawable)
+    Asteroid.containers = (asteroids, updatable, drawable)
+    AsteroidField.containers = (updatable)
 
     # game specific elements
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+    asteroid_field = AsteroidField()
 
 
     #game loop
@@ -30,7 +36,7 @@ def main():
             if event.type == pygame.QUIT:
                 return
             
-        updatable.update(delta)
+        updatable.update(dt)
 
         screen.fill("black")
         # drawable.draw(screen) doesn't work - throws a surface.blits error
@@ -39,7 +45,7 @@ def main():
             visible.draw(screen)
         pygame.display.flip()
 
-        delta = clock.tick(60) / 1000
+        dt = clock.tick(60) / 1000
 
 
 if __name__ == "__main__":
